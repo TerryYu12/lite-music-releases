@@ -6,7 +6,7 @@
 
 [![Release](https://img.shields.io/github/v/release/TerryYu12/lite-music-releases?label=Lite%20Music&color=60a5fa&style=for-the-badge)](https://github.com/TerryYu12/lite-music-releases/releases/latest)
 [![Kazami](https://img.shields.io/badge/%E9%A3%8E%E8%A7%81%20Kazami-6.1.3-f472b6?style=for-the-badge)](https://github.com/TerryYu12/lite-music-releases/releases/tag/kazami-v6.1.3)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Android%20%7C%20HarmonyOS%20%7C%20iOS%20PWA-34d399?style=for-the-badge)](https://github.com/TerryYu12/lite-music-releases/releases)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20HarmonyOS%20%7C%20iOS%20PWA-34d399?style=for-the-badge)](https://github.com/TerryYu12/lite-music-releases/releases)
 
 <p>
   <b>让听歌重回纯净、轻快与沉浸。</b><br/>
@@ -25,10 +25,12 @@
 | 版本 | 平台 | 适合谁 / 特性亮点 | 下载入口 |
 | :--- | :--- | :--- | :--- |
 | 💻 **Lite Music** | Windows x64 | 电脑端满血版：桌面悬浮歌词、声屿灵动控制、Mini 迷你模式、全局快捷键、无损播放 | [⬇️ 最新安装包 (.exe)](https://github.com/TerryYu12/lite-music-releases/releases/latest) |
+| 🐧 **Lite Music** | Linux x64 | 电脑桌面端（Ubuntu / Debian / Arch 等）：MPRIS 系统媒体控制、桌面悬浮歌词、全局快捷键（提供 `.AppImage` / `.deb`） | [⬇️ 最新安装包 (.AppImage / .deb)](https://github.com/TerryYu12/lite-music-releases/releases/latest) |
 | 📱 **Lite Music（标准版）** | Android/平板模式 | 安卓端通用极速版，功能最完善：状态栏/手势条全沉浸、后台长效保活、系统媒体中心接管、悬浮歌词，更简洁更流畅更强 | [⬇️ 最新标准包 (.apk)](https://github.com/TerryYu12/lite-music-releases/releases/latest) |
 | 🌺 **Lite Music（鸿蒙版）** | HarmonyOS 4.x / EMUI/平板模式 | 华为手机与华为平板专供：功能和标准版一致，突破鸿蒙播控中心白名单限制，支持下拉控制中心与锁屏大卡片常驻及双向切歌联动 | [⬇️ 最新鸿蒙包 (-harmony.apk)](https://github.com/TerryYu12/lite-music-releases/releases/latest) · [📖 适用说明](#-鸿蒙白名单版适用说明什么时候用它) |
 | 🍎 **Lite Music** | iPad / Web (PWA) | 免安装：下载免编译绿色包解压即跑、大屏横屏双栏排版、Safari 添加至主屏幕独立全屏 | [⬇️ 最新 Web 绿色包 (.zip)](https://github.com/TerryYu12/lite-music-releases/releases/latest) · [📖 部署说明](#-ipad--web-pwa-使用说明) |
 | 🌻 **风见 Kazami** | Android（手机 / 平板） | 日语主题特供：常听日语歌、喜欢好看的幽香主题与三层逐字歌词页；网易云 / QQ 音乐 / 酷狗账号同步 | [⬇️ Kazami-6.1.3.apk](https://github.com/TerryYu12/lite-music-releases/releases/download/kazami-v6.1.3/Kazami-6.1.3.apk) · [更新说明](https://github.com/TerryYu12/lite-music-releases/releases/tag/kazami-v6.1.3) |
+| 📦 **Lite Music 6（保留版）** | Windows / Android / 鸿蒙 / Web | 上一代 `v6.0.0` 经典安装包，方便老设备回退；最新 Release 页与历史 `v6.0.0` Tag 均保留下载 | [⬇️ v6.0.0 归档](https://github.com/TerryYu12/lite-music-releases/releases/tag/v6.0.0) |
 
 - **设备兼容**：Android 7.0 及以上可用，手机和平板通用。
 - **安装包文件名区分**：
@@ -37,6 +39,8 @@
   - **`Kazami-版本号.apk`**：**风见 Kazami** 日语主题分支版。
 - **签名与共存说明**：风见和 Lite Music 签名不同；标准版与鸿蒙版包名不同。从标准版、鸿蒙版、风见版之间互相切换时，建议先卸载旧版本（本地设置和播放记录会清空，网易云等平台账号里的歌单不受影响）。
 - **更新覆盖**：已安装任意版本的用户，下载同分支新安装包直接覆盖安装即可保留数据；应用内「设置 › 关于」检查更新会**自动按当前安装的分支（标准版 / 鸿蒙版 / 风见版）匹配对应通道**，不会交叉误推。
+- **Linux 安装与运行**：`LiteMusic-版本号-linux-x86_64.AppImage` 赋权后直接运行（`chmod +x LiteMusic-*-linux-x86_64.AppImage && ./LiteMusic-*-linux-x86_64.AppImage`）；Debian / Ubuntu 系可安装 `LiteMusic-版本号-linux-amd64.deb`（`sudo apt install ./LiteMusic-*-linux-amd64.deb`）。
+- **Lite Music 6 保留说明**：最新 Release 附带 `v6.0.0` 四端存档安装包（`*-6.0.0.*`），不影响 `v7.x` 应用内更新检测。
 - **国内加速**：若下载较慢，可复制下载链接，前面加上 `https://ghproxy.cn/`（或 `https://ghproxy.net/`）再打开。
 - **开源性质**：本发布仓库仅提供安装包与更新清单，源码维护于私有开发仓库。
 
