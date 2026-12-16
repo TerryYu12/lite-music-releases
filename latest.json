@@ -1,8 +1,8 @@
 {
-  "version": "7.0.0",
-  "publishedAt": "2026-12-15T07:47:53.821Z",
-  "notes": "### ✨ 新功能\n\n- **Lite Music 7 启动界面**：在黑胶唱臂开屏动效下方加入轻聆专属「Lite Music 7」SVG 艺术字；桌面端同步等待主窗口显示后起播，Android 冷启保持系统过渡黑胶图标静止、仅演绎艺术字显现（同时规避 Android WebView SVG `clip-path` 合成裁剪异常），支持系统「减少动态效果」与辅助窗口即时跳过\n- **应用内更新新增「跳过此版本」**：桌面端与 Android 端均支持一键忽略当前提示版本；桌面端跳过时同步关闭退出自动安装，避免已后台下载的安装包在关闭软件时误装；手动检查仍可正常获取更新，发起下载后自动清除跳过记录\n- **Linux x64 正式发布通路**：发布 CI 新增 Linux x64 构建（`AppImage` 与 `.deb`），隔离验收包 MPRIS 服务名称并修复总线命名空格、曲目路径校验与相对/绝对跳转时间单位\n\n### ⚡ 性能优化\n\n- **闲置零空转轮询**：暂停与闲置时停掉 500ms 播放进度恢复监控、10s 听歌账本采样与 1s 桌面歌词/声屿兜底定时器，仅在真实音频播放时运行\n- **长歌词与下载队列优化**：长歌词改用二分时间索引并统一桌面端与移动端逐字歌词帧渲染引擎；下载进度改做局部字段更新，不再每次事件重建排序队列\n- **消除冷启动开屏掉帧**：开屏播放期间延后挂载主界面布局，避开首帧布局重排卡顿\n\n### 🐛 Bug 修复\n\n- **本地曲库与播放**：按绝对路径与数据源隔离曲库身份、避免旧哈希串歌；修复 Windows 本地扫描内嵌封面裂图、音频解码失败以及 Android 并发撤销 SAF 目录授权时的误删问题\n- **播放恢复与下载断点**：修复卡顿重载期间手动暂停与拖动进度被延迟 `canplay` 覆盖回弹、下载直链 403 过期重复占槽与 206 断点越界拼接\n- **界面与多端细节**：修复首页音源胶囊跟随主题色切换与风格对齐、全屏播放键三角居中与进度条拖动延迟、移动端横竖屏全屏控件显示、酷我自动匹配失败弹窗残留裸 i18n 键名\n\n### 📦 附带留存版本\n\n- 本次 Release 继续附带风见分支最新版 `Kazami-6.1.3.apk`（`latest.json` 保留 `androidKazami` 节点，更新通道独立）\n- 为方便老设备或需要独立兼容环境的同学，本 Release 页同时保留 **Lite Music 6 (`v6.0.0`)** 经典安装包（`LiteMusic-Setup-6.0.0.exe`、`LiteMusic-6.0.0.apk`、`LiteMusic-6.0.0-harmony.apk`、`lite-music-web-6.0.0.zip`），原 `v6.0.0` Release 亦保持不变",
-  "releasePage": "https://github.com/TerryYu12/lite-music-releases/releases/tag/v7.0.0",
+  "version": "7.0.1",
+  "publishedAt": "2026-12-16T06:08:43.825Z",
+  "notes": "### 🐛 Bug 修复\n\n- **移动端全屏播放页控件与手势切歌**：顶部栏改为三列自适应布局，解决来源歌单标题与右上角工具栏重叠及安全区偏移问题；将桌面歌词权限引导改用受控弹窗并接入系统返回键优先关闭；为竖屏黑胶/封面及平板封面容器启用 `touch-action: pan-y`、被动触控监听与多指防误触取消，修复 Android WebView 下水平滑动切歌被拦截、轻触封面无法进入歌词以及顺序播放末曲左滑切歌边界判断异常\n- **构建与发布 CI 修复**：`scripts/release.mjs` 改用 `pnpm exec cap sync android`；修正 Linux x64 发布工作流与文档中的 `AppImage` / `.deb` 产物文件名；在 `pnpm-workspace.yaml` 忽略可选依赖 `abstract-socket` 构建脚本并补全 `package.json` `homepage` 字段\n\n### 📦 附带留存版本\n\n- 本次 Release 继续附带风见分支最新版 `Kazami-6.1.3.apk`（`latest.json` 保留 `androidKazami` 节点，更新通道独立）并保留 **Lite Music 6 (`v6.0.0`)** 经典安装包",
+  "releasePage": "https://github.com/TerryYu12/lite-music-releases/releases/tag/v7.0.1",
   "mirrors": [
     "https://ghproxy.cn/",
     "https://ghproxy.net/",
@@ -12,37 +12,37 @@
     "https://github.moeyy.xyz/"
   ],
   "windows": {
-    "name": "LiteMusic-Setup-7.0.0.exe",
-    "url": "https://github.com/TerryYu12/lite-music-releases/releases/download/v7.0.0/LiteMusic-Setup-7.0.0.exe",
-    "size": 117929644,
-    "sha256": "10d52054f28b78b7b62c64d95d97f47e7c3c12d23457d555d0e6efc0fd35e065"
+    "name": "LiteMusic-Setup-7.0.1.exe",
+    "url": "https://github.com/TerryYu12/lite-music-releases/releases/download/v7.0.1/LiteMusic-Setup-7.0.1.exe",
+    "size": 117926576,
+    "sha256": "ffd8e6fcae99f564e93890aa6e4de14f96b83f8a59f08be8c68b408957d75def"
   },
   "android": {
-    "name": "LiteMusic-7.0.0.apk",
-    "url": "https://github.com/TerryYu12/lite-music-releases/releases/download/v7.0.0/LiteMusic-7.0.0.apk",
-    "size": 6705129,
-    "sha256": "271fab9f72b9a53fcd2b42e8ef4f4e195132c045a08e8eaba957d3e51f05a613",
-    "versionCode": 7000000
+    "name": "LiteMusic-7.0.1.apk",
+    "url": "https://github.com/TerryYu12/lite-music-releases/releases/download/v7.0.1/LiteMusic-7.0.1.apk",
+    "size": 6704841,
+    "sha256": "59c1812935f0d1934f6f3fe0428b8ae06622a9c5f68a7af2c793ba577669a253",
+    "versionCode": 7000001
   },
   "androidHarmony": {
-    "name": "LiteMusic-7.0.0-harmony.apk",
-    "url": "https://github.com/TerryYu12/lite-music-releases/releases/download/v7.0.0/LiteMusic-7.0.0-harmony.apk",
-    "size": 6705145,
-    "sha256": "b8e4896f6e458eb93374531d295d3d2c6429aa7f0333760bfc306b6d95e2336d",
-    "versionCode": 7000000
+    "name": "LiteMusic-7.0.1-harmony.apk",
+    "url": "https://github.com/TerryYu12/lite-music-releases/releases/download/v7.0.1/LiteMusic-7.0.1-harmony.apk",
+    "size": 6704857,
+    "sha256": "ed6f801d1dd09bf3a5e79f52807c7cdd56cfc60e0b6f12043f1ce843b18c3418",
+    "versionCode": 7000001
   },
   "androidKazami": {
     "name": "Kazami-6.1.3.apk",
     "version": "6.1.3",
-    "url": "https://github.com/TerryYu12/lite-music-releases/releases/download/v7.0.0/Kazami-6.1.3.apk",
+    "url": "https://github.com/TerryYu12/lite-music-releases/releases/download/v7.0.1/Kazami-6.1.3.apk",
     "size": 17920351,
     "sha256": "ccf286782267e0b34f894ffd17fbf4c30c91dc4c6f1604b67fddcd012eee2bd5",
     "versionCode": 6001003
   },
   "web": {
-    "name": "lite-music-web-7.0.0.zip",
-    "url": "https://github.com/TerryYu12/lite-music-releases/releases/download/v7.0.0/lite-music-web-7.0.0.zip",
-    "size": 3072211,
-    "sha256": "6d98a3cb4c416b1482810a00f1b333c9504282f1390dda395554c2b5b52fab58"
+    "name": "lite-music-web-7.0.1.zip",
+    "url": "https://github.com/TerryYu12/lite-music-releases/releases/download/v7.0.1/lite-music-web-7.0.1.zip",
+    "size": 3071928,
+    "sha256": "36ecde97c2397c18e584ccb6cf9f2a57cea1f0bc2e57535487d516db6e965210"
   }
 }
